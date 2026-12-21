@@ -1,6 +1,6 @@
 # Tavily alternatives for AI agents (2026)
 
-The main Tavily alternatives for giving an AI agent web search are Exa, TinySearch (TinyFish), Parallel, Brave Search API, Firecrawl, You.com and SerpApi. Tavily returns ranked results with optional page text and a generated answer in one call; the alternatives differ mostly in whether page text comes back in the same call, which filters the model can set, and how the agent connects (SDK, REST or MCP). If you like Tavily's "text in the call" shape, look at Exa, Firecrawl and You.com; if your agent skims results and reads only a few pages, look at TinySearch, Parallel, Brave or SerpApi.
+The main Tavily alternatives for giving an AI agent web search are Exa, TinySearch (TinyFish), Parallel, Brave Search API, Firecrawl, You.com and SerpApi. Tavily returns ranked results with optional page text and a generated answer in one call; the alternatives differ mostly in whether page text comes back in the same call, which filters the model can set, and how the agent connects (SDK, REST or MCP). If you like Tavily's "text in the call" shape, look at Exa, Firecrawl, You.com, or TinySearch with its optional `fetch` parameter; if your agent skims results and reads only a few pages, look at TinySearch, Parallel, Brave or SerpApi.
 
 > Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinySearch (one of the APIs below). Every cell paraphrases the provider's own docs (linked), read Dec 17 to 18, 2026. Prices and usage limits are left out on purpose because they change often; check each provider's pricing page. Vendors are welcome to open an issue or PR to correct their row.
 
@@ -10,7 +10,7 @@ The main Tavily alternatives for giving an AI agent web search are Exa, TinySear
 |---|---|---|---|
 | [Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search) | In the same call with include_raw_content; optional generated answer | time_range, or start_date / end_date | include_domains, exclude_domains |
 | [Exa](https://exa.ai/docs/reference/search) | In the same call via contents: text, highlights or summary | startPublishedDate, endPublishedDate | includeDomains, excludeDomains |
-| [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search) | Snippet per result; full text from a separate TinyFetch call (1 to 10 URLs) | recency_minutes, or after_date / before_date | include_domains, exclude_domains |
+| [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search) | Snippet per result; page content per result with the optional `fetch` parameter (off by default; [OpenAPI](https://agent.tinyfish.ai/v1/openapi/search)), or a separate TinyFetch call (1 to 10 URLs) | recency_minutes, or after_date / before_date | include_domains, exclude_domains |
 | [Parallel](https://docs.parallel.ai/api-reference/search/search.md) | Markdown excerpts per result; full pages from the Extract API | after_date | include_domains, exclude_domains |
 | [Brave Search API](https://brave.com/search/api/) | Description plus up to 5 extra snippets; LLM Context endpoint for passages | freshness: day, week, month, year, or a range | site: in the query; Goggles re-ranking |
 | [Firecrawl](https://docs.firecrawl.dev/features/search) | In the same call with scrapeOptions (e.g. Markdown) | tbs or date | includeDomains, excludeDomains |
@@ -40,7 +40,7 @@ The common Tavily parameters map almost one to one:
 | `include_domains` / `exclude_domains` | `includeDomains` / `excludeDomains` | `include_domains` / `exclude_domains` | `includeDomains` / `excludeDomains` |
 | `start_date` / `end_date` | `startPublishedDate` / `endPublishedDate` | `after_date` / `before_date` | `tbs` or date |
 | `topic="news"` | `category` news | `domain_type="news"` | news source |
-| `include_raw_content` | `contents` | separate TinyFetch call | `scrapeOptions` |
+| `include_raw_content` | `contents` | optional `fetch` parameter, or a separate TinyFetch call | `scrapeOptions` |
 
 ```python
 # Tavily
@@ -57,7 +57,7 @@ pages = tf.fetch.get_contents(urls=[h.url for h in hits])
 ## Which alternative should you pick?
 
 - You want Tavily's shape (text and maybe an answer in one call): Exa, Firecrawl or You.com.
-- Your agent picks before it reads, or needs news and research-paper modes: TinySearch with a separate fetch, or Parallel with Extract.
+- Your agent picks before it reads, or needs news and research-paper modes: TinySearch (snippets by default; optional `fetch` or a separate fetch for page text), or Parallel with Extract.
 - You need Google's results page: SerpApi. An independent index: Brave.
 
 Run the same 20 real queries through Tavily and two candidates before you switch; rankings differ by topic.
