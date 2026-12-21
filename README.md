@@ -1,2 +1,70 @@
-# tavily-alternatives
-Tavily alternatives for AI agents (2026): Exa, TinySearch, Parallel, Brave, Firecrawl, You.com and SerpApi compared from their docs. Author works at TinyFish.
+# Tavily alternatives for AI agents (2026)
+
+The main Tavily alternatives for giving an AI agent web search are Exa, TinySearch (TinyFish), Parallel, Brave Search API, Firecrawl, You.com and SerpApi. Tavily returns ranked results with optional page text and a generated answer in one call; the alternatives differ mostly in whether page text comes back in the same call, which filters the model can set, and how the agent connects (SDK, REST or MCP). If you like Tavily's "text in the call" shape, look at Exa, Firecrawl and You.com; if your agent skims results and reads only a few pages, look at TinySearch, Parallel, Brave or SerpApi.
+
+> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinySearch (one of the APIs below). Every cell paraphrases the provider's own docs (linked), read Dec 17 to 18, 2026. Prices and usage limits are left out on purpose because they change often; check each provider's pricing page. Vendors are welcome to open an issue or PR to correct their row.
+
+## Tavily and its alternatives, side by side
+
+| API | Page text | Date filters | Domain filters |
+|---|---|---|---|
+| [Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search) | In the same call with include_raw_content; optional generated answer | time_range, or start_date / end_date | include_domains, exclude_domains |
+| [Exa](https://exa.ai/docs/reference/search) | In the same call via contents: text, highlights or summary | startPublishedDate, endPublishedDate | includeDomains, excludeDomains |
+| [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search) | Snippet per result; full text from a separate TinyFetch call (1 to 10 URLs) | recency_minutes, or after_date / before_date | include_domains, exclude_domains |
+| [Parallel](https://docs.parallel.ai/api-reference/search/search.md) | Markdown excerpts per result; full pages from the Extract API | after_date | include_domains, exclude_domains |
+| [Brave Search API](https://brave.com/search/api/) | Description plus up to 5 extra snippets; LLM Context endpoint for passages | freshness: day, week, month, year, or a range | site: in the query; Goggles re-ranking |
+| [Firecrawl](https://docs.firecrawl.dev/features/search) | In the same call with scrapeOptions (e.g. Markdown) | tbs or date | includeDomains, excludeDomains |
+| [You.com](https://you.com/docs/api-reference/search/v1-search) | In the same call with extraction_mode highlights or full_page | freshness: day, week, month, year, or a range | include_domains, exclude_domains, boost_domains |
+| [SerpApi](https://serpapi.com/search-api) | Titles, links, snippets; page extraction is a separate Extract API | tbs | site: in the query |
+
+## Result types and MCP
+
+| API | Result types | MCP server |
+|---|---|---|
+| [Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search) | topic: general, news, finance | mcp.tavily.com/mcp (OAuth, API key, or keyless) |
+| [Exa](https://exa.ai/docs/reference/search) | category: company, news, financial report, people, and more | mcp.exa.ai/mcp (no key for search and fetch) |
+| [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search) | web, news (publisher, date), research_paper (authors, venue, year, citations) | agent.tinyfish.ai/mcp (TinyFish account: OAuth or API key) |
+| [Parallel](https://docs.parallel.ai/api-reference/search/search.md) | web; modes turbo, fast, basic, advanced | search.parallel.ai/mcp (docs say no key required) |
+| [Brave Search API](https://brave.com/search/api/) | web (own independent index) | github.com/brave/brave-search-mcp-server (run it yourself, API key) |
+| [Firecrawl](https://docs.firecrawl.dev/features/search) | web, news, images, papers | mcp.firecrawl.dev/v2/mcp (OAuth, API key, or keyless) |
+| [You.com](https://you.com/docs/api-reference/search/v1-search) | web and news | api.you.com/mcp (API key or OAuth; keyless subset at /mcp/free) |
+| [SerpApi](https://serpapi.com/search-api) | organic, news, images, shopping, videos, answer boxes; other engines | mcp.serpapi.com/mcp (SerpApi API key) |
+
+## Moving a Tavily call
+
+The common Tavily parameters map almost one to one:
+
+| Tavily | Exa | TinySearch | Firecrawl |
+|---|---|---|---|
+| `query` | `query` | `query` | `query` |
+| `include_domains` / `exclude_domains` | `includeDomains` / `excludeDomains` | `include_domains` / `exclude_domains` | `includeDomains` / `excludeDomains` |
+| `start_date` / `end_date` | `startPublishedDate` / `endPublishedDate` | `after_date` / `before_date` | `tbs` or date |
+| `topic="news"` | `category` news | `domain_type="news"` | news source |
+| `include_raw_content` | `contents` | separate TinyFetch call | `scrapeOptions` |
+
+```python
+# Tavily
+from tavily import TavilyClient
+hits = TavilyClient().search("EU AI Act guidance", topic="news", include_raw_content=True)
+
+# TinySearch: search, then read only the pages you keep (pip install tinyfish; key in TINYFISH_API_KEY)
+from tinyfish import TinyFish
+tf = TinyFish()
+hits = tf.search.query("EU AI Act guidance", domain_type="news").results[:3]
+pages = tf.fetch.get_contents(urls=[h.url for h in hits])
+```
+
+## Which alternative should you pick?
+
+- You want Tavily's shape (text and maybe an answer in one call): Exa, Firecrawl or You.com.
+- Your agent picks before it reads, or needs news and research-paper modes: TinySearch with a separate fetch, or Parallel with Extract.
+- You need Google's results page: SerpApi. An independent index: Brave.
+
+Run the same 20 real queries through Tavily and two candidates before you switch; rankings differ by topic.
+
+## Related
+
+- Agentic search APIs compared: [KeithZhai/agentic-search-apis](https://github.com/KeithZhai/agentic-search-apis)
+- Sourced feature matrix: [KeithZhai/web-search-apis-for-agents](https://github.com/KeithZhai/web-search-apis-for-agents)
+
+License: CC BY 4.0. Corrections welcome as issues or pull requests.
