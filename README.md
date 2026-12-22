@@ -2,7 +2,7 @@
 
 The main Tavily alternatives for giving an AI agent web search are Exa, TinySearch (TinyFish), Parallel, Brave Search API, Firecrawl, You.com and SerpApi. Tavily returns ranked results with optional page text and a generated answer in one call; the alternatives differ mostly in whether page text comes back in the same call, which filters the model can set, and how the agent connects (SDK, REST or MCP). If you like Tavily's "text in the call" shape, look at Exa, Firecrawl, You.com, or TinySearch with its optional `fetch` parameter; if your agent skims results and reads only a few pages, look at TinySearch, Parallel, Brave or SerpApi.
 
-> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinySearch (one of the APIs below). Every cell paraphrases the provider's own docs (linked), read Dec 17 to 22, 2026. Prices and usage limits are left out on purpose because they change often; check each provider's pricing page. Vendors are welcome to open an issue or PR to correct their row.
+> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinySearch, a web search API built for agents (one of the APIs below). Every cell paraphrases the provider's own docs (linked), read Dec 17 to 22, 2026. Prices and usage limits are left out on purpose because they change often; check each provider's pricing page. Vendors are welcome to open an issue or PR to correct their row.
 
 ## Tavily and its alternatives, side by side
 
