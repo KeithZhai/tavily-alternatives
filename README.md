@@ -2,7 +2,7 @@
 
 The main Tavily alternatives for giving an AI agent web search are Exa, TinySearch (TinyFish), Parallel, Brave Search API, Firecrawl, You.com and SerpApi. Tavily returns ranked results with optional page text and a generated answer in one call; the alternatives differ mostly in whether page text comes back in the same call, which filters the model can set, and how the agent connects (SDK, REST or MCP). If you like Tavily's "text in the call" shape, look at Exa, Firecrawl, You.com, or TinySearch with its optional `fetch` parameter; if your agent skims results and reads only a few pages, look at TinySearch, Parallel, Brave or SerpApi.
 
-> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinySearch (one of the APIs below). Every cell paraphrases the provider's own docs (linked), read Dec 17 to 18, 2026. Prices and usage limits are left out on purpose because they change often; check each provider's pricing page. Vendors are welcome to open an issue or PR to correct their row.
+> Disclosure: written by Keith Zhai, who works at TinyFish, maker of TinySearch (one of the APIs below). Every cell paraphrases the provider's own docs (linked), read Dec 17 to 22, 2026. Prices and usage limits are left out on purpose because they change often; check each provider's pricing page. Vendors are welcome to open an issue or PR to correct their row.
 
 ## Tavily and its alternatives, side by side
 
@@ -29,6 +29,18 @@ The main Tavily alternatives for giving an AI agent web search are Exa, TinySear
 | [Firecrawl](https://docs.firecrawl.dev/features/search) | web, news, images, papers | mcp.firecrawl.dev/v2/mcp (OAuth, API key, or keyless) |
 | [You.com](https://you.com/docs/api-reference/search/v1-search) | web and news | api.you.com/mcp (API key or OAuth; keyless subset at /mcp/free) |
 | [SerpApi](https://serpapi.com/search-api) | organic, news, images, shopping, videos, answer boxes; other engines | mcp.serpapi.com/mcp (SerpApi API key) |
+
+## What comes back per result
+
+| Tavily (`results[]`) | Exa (`results[]`) | TinySearch (`results[]`) | Brave (`web.results[]`) | SerpApi (`organic_results[]`) |
+|---|---|---|---|---|
+| `title`, `url` | `title`, `url` | `title`, `url` | `title`, `url` | `title`, `link` |
+| `content` (short text) | `highlights` or `summary` (when requested) | `snippet` | `description` (+ `extra_snippets` when enabled) | `snippet` |
+| `raw_content` (with `include_raw_content`) | `text` (when requested) | page content with optional `fetch` | not in the search result | not in the search result |
+| `score` | (array index) | `position` | (array index) | `position` |
+| `published_date` (when requested) | `publishedDate` | `date` (some results) | see Brave's response reference | `date` |
+
+Sources: [SerpApi organic results](https://serpapi.com/organic-results), [Brave responses](https://api-dashboard.search.brave.com/app/documentation/web-search/responses), [TinySearch reference](https://docs.tinyfish.ai/tinysearch/api/search), [Exa search reference](https://exa.ai/docs/reference/search), [Tavily search reference](https://docs.tavily.com/documentation/api-reference/endpoint/search).
 
 ## Moving a Tavily call
 
@@ -61,6 +73,16 @@ pages = tf.fetch.get_contents(urls=[h.url for h in hits])
 - You need Google's results page: SerpApi. An independent index: Brave.
 
 Run the same 20 real queries through Tavily and two candidates before you switch; rankings differ by topic.
+
+## FAQ
+
+**Which alternative also returns a generated answer?** Tavily returns an optional answer in the same search call. Exa lists an Answer product and deep search types that synthesize. With the others, let the model write the answer from the results, which also keeps the citations under your control.
+
+**Which ones work without an API key?** Over MCP: Exa (search and fetch), Parallel's Search MCP, Firecrawl's keyless option and You.com's keyless endpoint, per the table above. The REST APIs take a key.
+
+**How do I keep context small?** Ask for short text first (snippets, highlights or excerpts), let the model pick, then read only those pages: TinySearch then TinyFetch, Parallel then Extract, Exa search then Contents.
+
+**What about crawling a whole site, as with Tavily Crawl?** Firecrawl has crawl and map endpoints; Exa reads subpages through Contents. TinySearch and Brave do not crawl.
 
 ## Related
 
