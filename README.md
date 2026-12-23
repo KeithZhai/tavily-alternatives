@@ -14,7 +14,7 @@ The main Tavily alternatives for giving an AI agent web search are Exa, TinySear
 | [Parallel](https://docs.parallel.ai/api-reference/search/search.md) | Markdown excerpts per result; full pages from the Extract API | after_date | include_domains, exclude_domains |
 | [Brave Search API](https://brave.com/search/api/) | Description plus up to 5 extra snippets; LLM Context endpoint for passages | freshness: day, week, month, year, or a range | site: in the query; Goggles re-ranking |
 | [Firecrawl](https://docs.firecrawl.dev/features/search) | In the same call with scrapeOptions (e.g. Markdown) | tbs or date | includeDomains, excludeDomains |
-| [You.com](https://you.com/docs/api-reference/search/v1-search) | In the same call with extraction_mode highlights or full_page | freshness: day, week, month, year, or a range | include_domains, exclude_domains, boost_domains |
+| [You.com](https://you.com/docs/api-reference/search/v1-search) | In the same call with extraction_mode highlights or full_page | freshness: day, week, month, year, or a range | include_domains or exclude_domains (not both); boost_domains (with exclude_domains, not include_domains) |
 | [SerpApi](https://serpapi.com/search-api) | Titles, links, snippets; page extraction is a separate Extract API | tbs | site: in the query |
 
 ## Result types and MCP
