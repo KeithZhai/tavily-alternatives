@@ -22,7 +22,7 @@ The main Tavily alternatives for giving an AI agent web search are Exa, TinySear
 | API | Result types | MCP server |
 |---|---|---|
 | [Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search) | topic: general, news, finance | mcp.tavily.com/mcp (OAuth, API key, or keyless) |
-| [Exa](https://exa.ai/docs/reference/search) | category: company, news, financial report, people, and more | mcp.exa.ai/mcp (no key for search and fetch) |
+| [Exa](https://exa.ai/docs/reference/search) | category: company, news, financial report, people, and more (marked legacy) | mcp.exa.ai/mcp (no key for search and fetch) |
 | [TinySearch (TinyFish)](https://docs.tinyfish.ai/tinysearch/api/search) | web, news (publisher, date), research_paper (authors, venue, year, citations) | agent.tinyfish.ai/mcp (TinyFish account: OAuth or API key) |
 | [Parallel](https://docs.parallel.ai/api-reference/search/search.md) | web; modes turbo, fast, basic, advanced | search.parallel.ai/mcp (docs say no key required) |
 | [Brave Search API](https://brave.com/search/api/) | web (own independent index) | github.com/brave/brave-search-mcp-server (run it yourself, API key) |
@@ -51,7 +51,7 @@ The common Tavily parameters map almost one to one:
 | `query` | `query` | `query` | `query` |
 | `include_domains` / `exclude_domains` | `includeDomains` / `excludeDomains` | `include_domains` / `exclude_domains` | `includeDomains` / `excludeDomains` |
 | `start_date` / `end_date` | `startPublishedDate` / `endPublishedDate` | `after_date` / `before_date` | `tbs` or date |
-| `topic="news"` | `category` news | `domain_type="news"` | news source |
+| `topic="news"` | `category` news (marked legacy) | `domain_type="news"` | news source |
 | `include_raw_content` | `contents` | optional `fetch` parameter, or a separate TinyFetch call | `scrapeOptions` |
 
 ```python
