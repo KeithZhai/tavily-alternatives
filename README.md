@@ -16,6 +16,7 @@ The main Tavily alternatives for giving an AI agent web search are Exa, TinySear
 | [Firecrawl](https://docs.firecrawl.dev/features/search) | In the same call with scrapeOptions (e.g. Markdown) | tbs or date | includeDomains, excludeDomains |
 | [You.com](https://you.com/docs/api-reference/search/v1-search) | In the same call with extraction_mode highlights or full_page | freshness: day, week, month, year, or a range | include_domains or exclude_domains (not both); boost_domains (with exclude_domains, not include_domains) |
 | [SerpApi](https://serpapi.com/search-api) | Titles, links, snippets; page extraction is a separate Extract API | tbs | site: in the query |
+| [Webcrawl](https://webcrawl.app/docs/api) | In the same call with scrapeOptions (markdown, links, html); separate /v1/scrape | tbs (e.g. qdr:w) | includeDomains, excludeDomains |
 
 ## Result types and MCP
 
@@ -29,6 +30,7 @@ The main Tavily alternatives for giving an AI agent web search are Exa, TinySear
 | [Firecrawl](https://docs.firecrawl.dev/features/search) | web, news, images, papers | mcp.firecrawl.dev/v2/mcp (OAuth, API key, or keyless) |
 | [You.com](https://you.com/docs/api-reference/search/v1-search) | web and news | api.you.com/mcp (API key or OAuth; keyless subset at /mcp/free) |
 | [SerpApi](https://serpapi.com/search-api) | organic, news, images, shopping, videos, answer boxes; other engines | mcp.serpapi.com/mcp (SerpApi API key) |
+| [Webcrawl](https://webcrawl.app/docs/api) | web, plus structured categories via /v1/search/categories (offers, listings, flights, hotels, businesses) | webcrawl.app/mcp (hosted, sign-in) or @webcrawl/mcp (local stdio, MIT) |
 
 ## What comes back per result
 
